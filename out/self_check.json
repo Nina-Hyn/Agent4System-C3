@@ -1,0 +1,42 @@
+{
+  "mlp_v1": {
+    "precision_pass": true,
+    "max_abs_diff": 1.52587890625e-05,
+    "rtol": 0.001,
+    "atol": 0.001,
+    "num_samples": 10000,
+    "out_shape": [
+      10000,
+      10
+    ],
+    "accuracy": 0.9835,
+    "accuracy_threshold": 0.98,
+    "accuracy_pass": true
+  },
+  "resnet_v1": {
+    "precision_pass": true,
+    "max_abs_diff": 5.7220458984375e-06,
+    "rtol": 0.001,
+    "atol": 0.001,
+    "num_samples": 10000,
+    "out_shape": [
+      10000,
+      10
+    ],
+    "accuracy": 0.9351,
+    "accuracy_threshold": 0.85,
+    "accuracy_pass": true
+  },
+  "transformer_v1": {
+    "precision_pass": true,
+    "max_abs_diff": 2.7000904083251953e-05,
+    "rtol": 0.001,
+    "atol": 0.001,
+    "num_samples": 10000,
+    "out_shape": [
+      10000,
+      18,
+      14
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+# Python virtual environment (do NOT commit; recreate via requirements.txt)
+.venv/
+venv/
+env/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# OS / editor cruft
+.DS_Store
+*.swp

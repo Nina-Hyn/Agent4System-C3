@@ -1,0 +1,9 @@
+# Runtime dependency for the C3 unified-IR FP32 executor.
+# The ONNX model is parsed by our own zero-dependency protobuf reader
+# (c3/onnx_proto.py), so numpy is the only requirement at inference time.
+numpy>=1.21
+
+# Development-only (cross-validation against a reference implementation).
+# Not required by export_dag.py / infer.py at evaluation time.
+# onnx>=1.14
+# onnxruntime>=1.16
