@@ -3,6 +3,9 @@
 
 from __future__ import annotations
 
+import _bootstrap  # noqa: F401
+from _bootstrap import PROJECT_ROOT
+
 import argparse
 import json
 import statistics
@@ -29,7 +32,7 @@ def main() -> int:
     parser.add_argument("--repeats", type=int, default=5)
     args = parser.parse_args()
 
-    project = Path(__file__).resolve().parent
+    project = PROJECT_ROOT
     release = Path(args.release_dir).resolve()
     output_root = Path(args.output_dir).resolve()
     output_root.mkdir(parents=True, exist_ok=True)

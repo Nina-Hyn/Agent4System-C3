@@ -8,6 +8,9 @@ For the official persistent-worker 2-warmup/5-timed protocol, use
 
 from __future__ import annotations
 
+import _bootstrap  # noqa: F401
+from _bootstrap import PROJECT_ROOT
+
 import argparse
 import json
 import subprocess
@@ -30,7 +33,7 @@ def main() -> int:
     parser.add_argument("--batch-size", type=int, default=256)
     args = parser.parse_args()
 
-    project_dir = Path(__file__).resolve().parent
+    project_dir = PROJECT_ROOT
     release_dir = Path(args.release_dir).resolve()
     output_root = Path(args.output_dir).resolve()
     output_root.mkdir(parents=True, exist_ok=True)

@@ -35,8 +35,8 @@ Worker 初始化完成后向 stdout 输出一行 `READY`；评测机经 stdin �
 官方 testcases 在容器 `/workspace/C3/testcases`。可用本仓库脚本自测：
 
 ```bash
-python bench_worker_protocol.py --release-dir /workspace/C3/testcases \
+python bench/bench_worker_protocol.py --release-dir /workspace/C3/testcases \
   --output-dir ./output/verify --batch-size 256 --warmups 2 --repeats 5
 ```
 
-自测数据与分数摘要见 `output/C3_RESULTS.md`。
+更多自测脚本见 `bench/README.md`。自测数据与分数摘要见 `output/C3_RESULTS.md`。

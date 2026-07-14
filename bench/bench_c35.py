@@ -3,6 +3,9 @@
 
 from __future__ import annotations
 
+import _bootstrap  # noqa: F401
+from _bootstrap import PROJECT_ROOT
+
 import argparse
 import json
 import statistics
