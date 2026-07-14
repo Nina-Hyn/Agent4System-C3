@@ -1,0 +1,26 @@
+{
+  "nodes": 219,
+  "sequence_coverage": 1.0,
+  "intermediate_coverage": 1.0,
+  "tuning_validity": 1.0,
+  "precision_kinds": [
+    "fp16",
+    "fp32",
+    "fp4",
+    "fp8"
+  ],
+  "sensitive_fp32_ratio": 1.0,
+  "compute_supported_ratio": 1.0,
+  "matmul_variants": [
+    "matmul_f16",
+    "matmul_f32",
+    "matmul_f4",
+    "matmul_f8"
+  ],
+  "conv_strategies": [
+    "im2col",
+    "winograd"
+  ],
+  "full_fp32_mode": true,
+  "c32_full_score_ready": true
+}

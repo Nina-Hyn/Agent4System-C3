@@ -1,9 +1,11 @@
-# Runtime dependency for the C3 unified-IR FP32 executor.
-# The ONNX model is parsed by our own zero-dependency protobuf reader
-# (c3/onnx_proto.py), so numpy is the only requirement at inference time.
+# Runtime dependency not already guaranteed by the official C3 image.
 numpy>=1.21
 
+# Do not add/reinstall a CuPy wheel here.  The official image already provides
+# CuPy 14.1.1 matched to its CUDA/Python stack.  Installing cupy-cuda12x/13x in
+# that image can replace the working build with an ABI-incompatible one.
+
 # Development-only (cross-validation against a reference implementation).
-# Not required by export_dag.py / infer.py at evaluation time.
+# Not required by export_dag.py / infer_worker.py at evaluation time.
 # onnx>=1.14
 # onnxruntime>=1.16

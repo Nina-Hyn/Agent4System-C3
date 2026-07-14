@@ -12,6 +12,7 @@ the relevant ONNX message field numbers (which are part of the stable
 from __future__ import annotations
 
 import struct
+from pathlib import Path
 from typing import Any, Dict, List, Tuple
 
 import numpy as np
@@ -171,16 +172,59 @@ class TensorProto:
         self.array = array
 
 
-def _parse_tensor(buf: bytes) -> TensorProto:
+def _parse_external_data(fields) -> Dict[str, str]:
+    """Decode TensorProto.external_data StringStringEntryProto records."""
+    entries: Dict[str, str] = {}
+    for entry_buf in _get_all(fields, 13):
+        entry = parse_message(entry_buf)
+        key = _to_str(_get_last(entry, 1))
+        value = _to_str(_get_last(entry, 2))
+        if key:
+            entries[key] = value
+    return entries
+
+
+def _parse_tensor(buf: bytes, base_dir: "Path | None" = None) -> TensorProto:
     f = parse_message(buf)
     dims = _zigzag_to_signed(_read_int_field(f, 1))
     data_type = _get_last(f, 2) or 0
     name = _to_str(_get_last(f, 8))
     raw_data = _get_last(f, 9)
+    external_data = _parse_external_data(f)
 
     np_dtype = ONNX_DTYPE_TO_NUMPY.get(data_type)
 
-    if raw_data is not None and len(raw_data) > 0:
+    if external_data.get("location"):
+        if base_dir is None:
+            raise ValueError(
+                f"external tensor {name!r} cannot be resolved without a model directory"
+            )
+        if np_dtype is None:
+            raise ValueError(
+                f"external tensor {name!r} has unsupported dtype {data_type}"
+            )
+        location = Path(external_data["location"])
+        data_path = location if location.is_absolute() else base_dir / location
+        offset = int(external_data.get("offset", "0") or 0)
+        count = int(np.prod(dims, dtype=np.int64)) if dims else 1
+        expected_bytes = count * np.dtype(np_dtype).itemsize
+        declared_bytes = int(external_data.get("length", str(expected_bytes)))
+        if declared_bytes < expected_bytes:
+            raise ValueError(
+                f"external tensor {name!r} declares {declared_bytes} bytes, "
+                f"needs {expected_bytes}"
+            )
+        # A read-only memmap keeps BigFormer (~18 GiB fp32 weights) out of
+        # process RSS and lets the executor stream one layer to the GPU at a time.
+        array = np.memmap(
+            data_path,
+            mode="r",
+            dtype=np_dtype,
+            offset=offset,
+            shape=tuple(int(d) for d in dims) if dims else (),
+            order="C",
+        )
+    elif raw_data is not None and len(raw_data) > 0:
         if data_type == 16:  # BFLOAT16 stored as uint16 bit pattern
             u16 = np.frombuffer(raw_data, dtype=np.uint16)
             u32 = u16.astype(np.uint32) << 16
@@ -193,7 +237,7 @@ def _parse_tensor(buf: bytes) -> TensorProto:
         # Typed data fields (proto3 packed repeated scalars).
         array = _parse_typed_tensor_data(f, data_type)
 
-    if dims:
+    if dims and not isinstance(array, np.memmap):
         array = array.reshape([int(d) for d in dims])
     elif array.size == 1:
         array = array.reshape(())
@@ -376,8 +420,9 @@ def load_model(path: str) -> OnnxModel:
 
     nodes = [_parse_node(n) for n in _get_all(gf, 1)]
     initializers = {}
+    base_dir = Path(path).resolve().parent
     for t_buf in _get_all(gf, 5):
-        t = _parse_tensor(t_buf)
+        t = _parse_tensor(t_buf, base_dir=base_dir)
         initializers[t.name] = t
     graph_inputs = [_parse_value_info(v) for v in _get_all(gf, 11)]
     graph_outputs = [_parse_value_info(v) for v in _get_all(gf, 12)]

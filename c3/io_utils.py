@@ -25,7 +25,10 @@ _NUMPY_DTYPE_NAMES = {
 }
 
 
-def load_input_bundle(input_dir: str) -> Dict[str, np.ndarray]:
+def load_input_bundle(
+    input_dir: str,
+    mmap_mode: "str | None" = None,
+) -> Dict[str, np.ndarray]:
     """Load every tensor described by ``<input_dir>/manifest.json``."""
     manifest_path = os.path.join(input_dir, "manifest.json")
     with open(manifest_path, "r") as fh:
@@ -35,7 +38,7 @@ def load_input_bundle(input_dir: str) -> Dict[str, np.ndarray]:
     for entry in manifest.get("tensors", []):
         name = entry["name"]
         file_name = entry["file"]
-        arr = np.load(os.path.join(input_dir, file_name))
+        arr = np.load(os.path.join(input_dir, file_name), mmap_mode=mmap_mode)
         dtype = entry.get("dtype")
         if dtype is not None:
             target = np.dtype(dtype)

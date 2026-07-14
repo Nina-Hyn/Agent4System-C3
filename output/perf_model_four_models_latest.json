@@ -1,0 +1,164 @@
+{
+  "runtime_gpu": {
+    "name": "NVIDIA H200 NVL MIG 1g.18gb",
+    "probed": true,
+    "total_mem_gib": 16.0,
+    "fp32_tflops_est": 16.9,
+    "mem_bandwidth_gbps_est": 563.4
+  },
+  "aec_contract": {
+    "name": "aec-gpgpu",
+    "max_threads_per_block": 1024,
+    "smem_kib": 64,
+    "supports_winograd": true,
+    "supports_im2col": true
+  },
+  "models": {
+    "mlp_v1": {
+      "gpu_name": "NVIDIA H200 NVL MIG 1g.18gb",
+      "gpu_probed": true,
+      "gpu_mem_gib": 16.0,
+      "fp32_tflops_est": 16.9,
+      "mem_bandwidth_gbps_est": 563.4,
+      "batch_size": 256,
+      "effective_batch_size": 256,
+      "conv_workspace_mib": 0.0,
+      "max_compute_streams": 1,
+      "slot_materialization_limit_mib": 2.0,
+      "device_arena_size_mib": 4.0,
+      "trim_mempool_after_batch": false,
+      "stream_weights": false,
+      "total_weight_mib": 0.9,
+      "resident_weight_mib": 0.9,
+      "estimated_peak_device_mib": 103.56,
+      "estimated_compute_ms": 0.0655,
+      "estimated_memory_ms": 0.0045,
+      "estimated_h2d_ms": 0.0545,
+      "estimated_launch_ms": 0.024,
+      "dominant_bottleneck": "compute",
+      "dominant_conv_bottleneck": null,
+      "notes": [],
+      "top_conv_layers": []
+    },
+    "resnet_v1": {
+      "gpu_name": "NVIDIA H200 NVL MIG 1g.18gb",
+      "gpu_probed": true,
+      "gpu_mem_gib": 16.0,
+      "fp32_tflops_est": 16.9,
+      "mem_bandwidth_gbps_est": 563.4,
+      "batch_size": 256,
+      "effective_batch_size": 128,
+      "conv_workspace_mib": 288.0,
+      "max_compute_streams": 1,
+      "slot_materialization_limit_mib": 2.0,
+      "device_arena_size_mib": 8.0,
+      "trim_mempool_after_batch": true,
+      "stream_weights": false,
+      "total_weight_mib": 42.61,
+      "resident_weight_mib": 42.61,
+      "estimated_peak_device_mib": 832.17,
+      "estimated_compute_ms": 8.4204,
+      "estimated_memory_ms": 61.0199,
+      "estimated_h2d_ms": 1.4453,
+      "estimated_launch_ms": 0.284,
+      "dominant_bottleneck": "memory",
+      "dominant_conv_bottleneck": "memory",
+      "notes": [
+        "estimated CuPy peak exceeds ranking budget 1229 MiB — effective batch 128",
+        "11/20 conv layers memory-bound @ batch=128",
+        "enable CuPy mempool trim between batches (large im2col)"
+      ],
+      "top_conv_layers": [
+        {
+          "name": "/layer1/layer1.0/conv1/Conv",
+          "workspace_mib": 288.0,
+          "bottleneck": "memory",
+          "strategy": "winograd",
+          "ai": 14.3
+        },
+        {
+          "name": "/layer1/layer1.0/conv2/Conv",
+          "workspace_mib": 288.0,
+          "bottleneck": "memory",
+          "strategy": "winograd",
+          "ai": 14.3
+        },
+        {
+          "name": "/layer1/layer1.1/conv1/Conv",
+          "workspace_mib": 288.0,
+          "bottleneck": "memory",
+          "strategy": "winograd",
+          "ai": 14.3
+        },
+        {
+          "name": "/layer1/layer1.1/conv2/Conv",
+          "workspace_mib": 288.0,
+          "bottleneck": "memory",
+          "strategy": "winograd",
+          "ai": 14.3
+        },
+        {
+          "name": "/layer2/layer2.0/conv2/Conv",
+          "workspace_mib": 144.0,
+          "bottleneck": "memory",
+          "strategy": "winograd",
+          "ai": 28.37
+        }
+      ]
+    },
+    "transformer_v1": {
+      "gpu_name": "NVIDIA H200 NVL MIG 1g.18gb",
+      "gpu_probed": true,
+      "gpu_mem_gib": 16.0,
+      "fp32_tflops_est": 16.9,
+      "mem_bandwidth_gbps_est": 563.4,
+      "batch_size": 256,
+      "effective_batch_size": 256,
+      "conv_workspace_mib": 0.0,
+      "max_compute_streams": 1,
+      "slot_materialization_limit_mib": 2.0,
+      "device_arena_size_mib": 4.0,
+      "trim_mempool_after_batch": false,
+      "stream_weights": false,
+      "total_weight_mib": 3.05,
+      "resident_weight_mib": 3.05,
+      "estimated_peak_device_mib": 158.54,
+      "estimated_compute_ms": 9.2062,
+      "estimated_memory_ms": 1.0846,
+      "estimated_h2d_ms": 0.1011,
+      "estimated_launch_ms": 0.432,
+      "dominant_bottleneck": "compute",
+      "dominant_conv_bottleneck": null,
+      "notes": [],
+      "top_conv_layers": []
+    },
+    "bigformer_v1": {
+      "gpu_name": "NVIDIA H200 NVL MIG 1g.18gb",
+      "gpu_probed": true,
+      "gpu_mem_gib": 16.0,
+      "fp32_tflops_est": 16.9,
+      "mem_bandwidth_gbps_est": 563.4,
+      "batch_size": 256,
+      "effective_batch_size": 256,
+      "conv_workspace_mib": 0.0,
+      "max_compute_streams": 1,
+      "slot_materialization_limit_mib": 2.0,
+      "device_arena_size_mib": 4.0,
+      "trim_mempool_after_batch": false,
+      "stream_weights": true,
+      "total_weight_mib": 18436.35,
+      "resident_weight_mib": 512.0,
+      "estimated_peak_device_mib": 4192.1,
+      "estimated_compute_ms": 4992.0091,
+      "estimated_memory_ms": 386.9108,
+      "estimated_h2d_ms": 604.1243,
+      "estimated_launch_ms": 2.512,
+      "dominant_bottleneck": "compute",
+      "dominant_conv_bottleneck": null,
+      "notes": [
+        "stream 18.00 GiB external weights; resident window 512 MiB"
+      ],
+      "top_conv_layers": []
+    }
+  }
+}

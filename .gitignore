@@ -1,5 +1,6 @@
 # Python virtual environment (do NOT commit; recreate via requirements.txt)
 .venv/
+.venv-gpu/
 venv/
 env/
 
@@ -13,3 +14,4 @@ __pycache__/
 # OS / editor cruft
 .DS_Store
 *.swp
+.vscode/
