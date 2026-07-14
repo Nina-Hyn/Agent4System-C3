@@ -1,4 +1,4 @@
-# Python virtual environment (do NOT commit; recreate via requirements.txt)
+# Python virtual environment
 .venv/
 .venv-gpu/
 venv/
@@ -11,7 +11,11 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 
-# OS / editor cruft
+# Local dev artifacts (not part of submission)
+bench/
+output/
+
+# OS / editor
 .DS_Store
 *.swp
 .vscode/

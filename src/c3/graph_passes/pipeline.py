@@ -87,6 +87,7 @@ def _eliminate_identities(graph: Graph) -> int:
 
 
 def _cost(graph: Graph, strategy: SchedulingStrategy) -> Tuple[int, int]:
+    """Static launch/buffer counts from IR decomposition (no runtime profiler)."""
     launches = 0
     buffers = set()
     for node in graph.nodes:

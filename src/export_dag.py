@@ -1,9 +1,5 @@
 #!/usr/bin/env python3
-"""C3.1 CLI: parse an ONNX model and export its DAG as JSON.
-
-Usage:
-    python export_dag.py --onnx {onnx} --output {output}
-"""
+"""C3.1: parse an ONNX model and export its DAG as JSON."""
 
 import argparse
 import sys

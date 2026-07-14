@@ -1,0 +1,2 @@
+# Official image already provides CuPy 14.1.1; do not install a cupy wheel here.
+numpy>=1.21

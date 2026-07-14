@@ -19,7 +19,7 @@ from c3.graph_passes import GraphPassPipeline
 from c3.importer import import_onnx
 from c3.io_utils import load_input_bundle, write_output_bundle
 from c3.perf_model import InferencePlan, plan_inference
-from infer import run_batched
+from c3.inference import run_batched
 
 
 @dataclass
